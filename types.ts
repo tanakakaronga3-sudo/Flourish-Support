@@ -1,0 +1,26 @@
+import React from 'react';
+
+export interface ServiceItem {
+  id: string;
+  title: string;
+  description: string;
+  icon: React.ReactNode;
+  category: 'elderly' | 'youth' | 'general';
+  fullDescription: string[];
+  features: string[];
+  imageUrl: string;
+}
+
+export interface ChatMessage {
+  role: 'user' | 'model';
+  text: string;
+  timestamp: Date;
+}
+
+export enum SectionId {
+  HOME = 'home',
+  ABOUT = 'about',
+  SERVICES = 'services',
+  TESTIMONIALS = 'testimonials',
+  CONTACT = 'contact'
+}
