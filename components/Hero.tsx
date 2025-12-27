@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { SectionId } from '../types';
 import { motion } from 'framer-motion';
@@ -24,7 +25,7 @@ const Hero: React.FC = () => {
             transition={{ duration: 0.8 }}
           >
             <span className="inline-block px-4 py-1.5 rounded-full bg-warm-500 text-white font-medium text-sm mb-6 shadow-sm">
-              Supporting Luton & Surrounding Areas
+              Supporting Our Local Community
             </span>
             <h1 className="text-4xl md:text-6xl font-serif font-bold text-white mb-6 leading-tight drop-shadow-md">
               Empowering Lives, <br/>

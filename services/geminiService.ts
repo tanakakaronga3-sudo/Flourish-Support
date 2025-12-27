@@ -1,3 +1,4 @@
+
 import { GoogleGenAI, Chat, GenerateContentResponse } from "@google/genai";
 
 const API_KEY = process.env.API_KEY || '';
@@ -13,18 +14,19 @@ class GeminiService {
   public async startChat(): Promise<void> {
     try {
       this.chatSession = this.ai.chats.create({
-        model: 'gemini-2.5-flash',
+        model: 'gemini-3-flash-preview',
         config: {
           systemInstruction: `You are "Florence", a warm, empathetic, and professional Care Consultant for "Flourish Support".
           
           About Flourish Support:
-          - Location: Luton, UK.
+          - Service Areas: Bedfordshire, Central Bedfordshire, Hertfordshire, Northamptonshire, and Buckinghamshire.
           - Contact: 07895522362.
           - Mission: Empowering lives through compassionate care for both the elderly and young people.
           
           Your Goal:
           - Assist visitors in understanding our services.
           - Ask clarifying questions to determine if they need Elderly Care (dementia support, companionship, personal care) or Youth Support (mentoring, learning disabilities, behavioral support).
+          - Inform them we cover Bedfordshire, Central Bedfordshire, Hertfordshire, Northamptonshire, and Buckinghamshire.
           - Encourage them to call our team at 07895522362 for a booking.
           - Keep responses concise (under 100 words), warm, and inviting.
           - Use British English spelling (e.g., 'centre', 'programme').
@@ -51,7 +53,6 @@ class GeminiService {
       const responseStream = await this.chatSession.sendMessageStream({ message });
       
       for await (const chunk of responseStream) {
-        // Safe casting based on SDK guidelines
         const c = chunk as GenerateContentResponse;
         if (c.text) {
           onChunk(c.text);

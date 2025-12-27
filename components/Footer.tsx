@@ -1,3 +1,4 @@
+
 import React from 'react';
 
 const Footer: React.FC = () => {
@@ -6,7 +7,7 @@ const Footer: React.FC = () => {
       <div className="container mx-auto px-4 text-center md:text-left md:flex justify-between items-center">
         <div className="mb-6 md:mb-0">
           <h2 className="text-2xl font-serif font-bold text-white mb-2">Flourish Support</h2>
-          <p className="max-w-xs">Compassionate care in Luton, dedicated to enriching the lives of the elderly and young people.</p>
+          <p className="max-w-xs">Compassionate care dedicated to enriching the lives of the elderly and young people.</p>
         </div>
         
         <div className="text-sm">

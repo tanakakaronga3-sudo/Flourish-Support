@@ -1,6 +1,7 @@
+
 import React from 'react';
 import { SectionId } from '../types';
-import { CheckCircle2, Award, Users } from 'lucide-react';
+import { CheckCircle2, Users } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const About: React.FC = () => {
@@ -18,33 +19,17 @@ const About: React.FC = () => {
               transition={{ duration: 0.8, ease: "easeOut" }}
               className="relative z-10"
             >
-              {/* Main Image Container with a specific aspect ratio for landscapes */}
+              {/* Main Image Container - Updated source to Unsplash for global accessibility (Morocco fix) */}
               <div className="relative aspect-[4/3] md:aspect-video lg:aspect-[4/5] xl:aspect-[3/4] overflow-hidden rounded-[2.5rem] shadow-2xl border-8 border-white">
                 <img 
-                  src="https://i.imgur.com/WEh1Hjj.jpeg" 
+                  src="https://images.unsplash.com/photo-1516733725897-1aa73b87c8e8?auto=format&fit=crop&q=80&w=1200" 
                   alt="Flourish Support Care and Community" 
                   className="w-full h-full object-cover transition-transform duration-1000 hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-900/40 via-transparent to-transparent"></div>
               </div>
 
-              {/* Floating Badge 1: Experience */}
-              <motion.div 
-                initial={{ x: 20, opacity: 0 }}
-                whileInView={{ x: 0, opacity: 1 }}
-                transition={{ delay: 0.5 }}
-                className="absolute -top-6 -right-6 md:right-0 bg-warm-500 text-white p-5 rounded-3xl shadow-xl z-20 hidden sm:block"
-              >
-                <div className="flex items-center space-x-3">
-                  <Award size={24} />
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-tighter opacity-80">Trusted Care</p>
-                    <p className="font-serif font-bold text-lg">Award Winning</p>
-                  </div>
-                </div>
-              </motion.div>
-
-              {/* Floating Badge 2: Community */}
+              {/* Floating Badge: Community (Award badge removed per request) */}
               <motion.div 
                 initial={{ x: -20, opacity: 0 }}
                 whileInView={{ x: 0, opacity: 1 }}
@@ -78,7 +63,7 @@ const About: React.FC = () => {
             >
               <div className="inline-flex items-center space-x-2 px-4 py-2 bg-brand-50 rounded-full mb-6">
                 <span className="w-2 h-2 bg-brand-500 rounded-full animate-pulse"></span>
-                <span className="text-brand-700 font-bold tracking-widest text-xs uppercase">Your Local Care Partner</span>
+                <span className="text-brand-700 font-bold tracking-widest text-xs uppercase">Your Regional Care Partner</span>
               </div>
               
               <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-slate-900 mb-8 leading-[1.1]">
@@ -86,7 +71,7 @@ const About: React.FC = () => {
               </h2>
               
               <p className="text-slate-600 text-lg mb-6 leading-relaxed">
-                Based in the heart of Luton, Flourish Support isn't just a care agency; we are a community of dedicated professionals committed to the well-being of our neighbours. 
+                Flourish Support isn't just a care agency; we are a community of dedicated professionals committed to the well-being of families across <strong>Bedfordshire, Hertfordshire, Buckinghamshire, and beyond.</strong>
               </p>
               
               <p className="text-slate-600 text-lg mb-10 leading-relaxed">
@@ -95,7 +80,7 @@ const About: React.FC = () => {
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
-                  "Luton's Trusted Care Team",
+                  "Trusted Regional Care Team",
                   "Bespoke Care Planning",
                   "Expert Youth Mentorship",
                   "Dignified End-of-Life Care"

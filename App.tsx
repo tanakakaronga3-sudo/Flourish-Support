@@ -1,3 +1,4 @@
+
 import React from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -20,7 +21,7 @@ function App() {
         <section className="bg-warm-500 py-16">
           <div className="container mx-auto px-4 text-center text-white">
             <h2 className="text-3xl font-serif font-bold mb-4">Ready to find the perfect support?</h2>
-            <p className="text-xl mb-8 opacity-90">Our team in Luton is ready to discuss how we can help your family flourish.</p>
+            <p className="text-xl mb-8 opacity-90">Our team is ready to discuss how we can help your family flourish.</p>
             <div className="flex justify-center gap-4">
               <a href="tel:07895522362" className="px-8 py-3 bg-white text-warm-600 font-bold rounded-full shadow-lg hover:bg-warm-50 transition">
                 Call 07895 522 362

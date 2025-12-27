@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { SectionId } from '../types';
 import { Phone, Mail, MapPin } from 'lucide-react';
@@ -31,10 +32,9 @@ const Contact: React.FC = () => {
                   <MapPin className="text-warm-400" size={28} />
                 </div>
                 <div>
-                  <h4 className="text-xl font-semibold mb-1">Visit Us</h4>
-                  <p className="text-brand-200">
-                    Proudly serving Luton and surrounding areas.<br/>
-                    United Kingdom.
+                  <h4 className="text-xl font-semibold mb-1">Areas We Cover</h4>
+                  <p className="text-brand-200 leading-relaxed">
+                    Bedfordshire, Central Bedfordshire, Hertfordshire, Northamptonshire & Buckinghamshire.
                   </p>
                 </div>
               </div>
