@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import { SectionId } from '../types';
 import { Menu, X, Phone } from 'lucide-react';
@@ -26,6 +27,7 @@ const Navbar: React.FC = () => {
     { label: 'Home', id: SectionId.HOME },
     { label: 'About', id: SectionId.ABOUT },
     { label: 'Services', id: SectionId.SERVICES },
+    { label: 'Jobs', id: SectionId.JOBS },
     { label: 'Contact', id: SectionId.CONTACT },
   ];
 

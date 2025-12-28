@@ -1,3 +1,4 @@
+
 import React from 'react';
 
 export interface ServiceItem {
@@ -21,6 +22,7 @@ export enum SectionId {
   HOME = 'home',
   ABOUT = 'about',
   SERVICES = 'services',
+  JOBS = 'jobs',
   TESTIMONIALS = 'testimonials',
   CONTACT = 'contact'
 }

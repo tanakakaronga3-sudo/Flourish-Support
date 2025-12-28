@@ -4,23 +4,27 @@ import { SectionId, ServiceItem } from '../types';
 import { HeartHandshake, User, Users, Brain, Activity, Clock, Home, GraduationCap, ArrowLeft, CheckCircle2, Phone, ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
+interface ServicesProps {
+  onSelectInterest: (interest: string) => void;
+}
+
 /**
  * IMAGE CONFIGURATION
  * -------------------
- * Updated to Unsplash for superior global delivery (fixing regional blockages).
+ * Using direct i.imgur.com links to maximize global accessibility.
  */
 const SERVICE_IMAGES = {
-  homeCare: "https://images.unsplash.com/photo-1581578731522-aa798701046d?auto=format&fit=crop&q=80&w=800", 
-  liveIn: "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&q=80&w=800",
-  dementia: "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&q=80&w=800",
-  palliative: "https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&q=80&w=800",
-  mentoring: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&q=80&w=800",
-  behavioral: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=800",
-  learning: "https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?auto=format&fit=crop&q=80&w=800",
-  respite: "https://images.unsplash.com/photo-1484662020986-75935d2ebc66?auto=format&fit=crop&q=80&w=800",
+  homeCare: "https://i.imgur.com/JL7qkWR.jpeg", 
+  liveIn: "https://i.imgur.com/pKt5E4U.jpeg",
+  dementia: "https://i.imgur.com/30FnJSq.jpeg",
+  palliative: "https://i.imgur.com/cZQqauk.jpeg",
+  mentoring: "https://i.imgur.com/vuRhm1i.jpeg",
+  behavioral: "https://i.imgur.com/yGzefIl.jpeg",
+  learning: "https://i.imgur.com/0tvlJG1.jpeg",
+  respite: "https://i.imgur.com/9TYsSYD.jpeg",
 };
 
-const Services: React.FC = () => {
+const Services: React.FC<ServicesProps> = ({ onSelectInterest }) => {
   const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
 
   const elderlyServices: ServiceItem[] = [
@@ -32,8 +36,8 @@ const Services: React.FC = () => {
       category: 'elderly',
       imageUrl: SERVICE_IMAGES.homeCare,
       fullDescription: [
-        "Our Domiciliary Care services are designed to help you or your loved ones maintain independence while living in the comfort of your own home. We understand that asking for help can be difficult, which is why our approach is centred on dignity, respect, and enabling you to live life on your terms.",
-        "From assistance with morning routines and meal preparation to medication reminders and light housekeeping, our carers adapt to your schedule. We don't just complete tasks; we build relationships, ensuring that every visit brings a friendly face and a helping hand."
+        "Our Domiciliary Care services are designed to help you or your loved ones maintain independence while living in the comfort of your own home.",
+        "From assistance with morning routines and meal preparation to medication reminders and light housekeeping, our carers adapt to your schedule."
       ],
       features: [
         "Personal care (washing, dressing, grooming)",
@@ -51,8 +55,8 @@ const Services: React.FC = () => {
       category: 'elderly',
       imageUrl: SERVICE_IMAGES.liveIn,
       fullDescription: [
-        "Live-in care is a comforting alternative to a residential care home, allowing you to stay in your cherished surroundings with one-to-one support available 24 hours a day. Our dedicated live-in carers move into your home to provide constant reassurance, safety, and companionship.",
-        "This service is ideal for individuals with higher dependency needs or couples who wish to stay together but require support. Your live-in carer becomes a trusted companion, handling everything from complex care needs to managing the household, ensuring peace of mind for the whole family."
+        "Live-in care is a comforting alternative to a residential care home, allowing you to stay in your cherished surroundings with one-to-one support available 24 hours a day.",
+        "This service is ideal for individuals with higher dependency needs or couples who wish to stay together but require support."
       ],
       features: [
         "One-to-one 24-hour support",
@@ -70,8 +74,8 @@ const Services: React.FC = () => {
       category: 'elderly',
       imageUrl: SERVICE_IMAGES.dementia,
       fullDescription: [
-        "Living with dementia presents unique challenges, but with the right support, it is possible to live well. Our dementia care specialists are trained to understand the different stages of the condition and the emotional impact it has on individuals and their families.",
-        "We focus on 'person-centred' care, which means we see the person, not the condition. By maintaining familiar routines, creating a safe environment, and engaging in stimulating activities like memory boxes or music therapy, we help reduce anxiety and promote moments of joy."
+        "Living with dementia presents unique challenges, but with the right support, it is possible to live well.",
+        "We focus on 'person-centred' care, which means we see the person, not the condition. We help reduce anxiety and promote moments of joy."
       ],
       features: [
         "Specialised dementia-trained carers",
@@ -89,8 +93,8 @@ const Services: React.FC = () => {
       category: 'elderly',
       imageUrl: SERVICE_IMAGES.palliative,
       fullDescription: [
-        "Our Palliative Care service is delivered with the utmost sensitivity, focusing on managing symptoms and maintaining quality of life during difficult times. We work closely with district nurses and GPs to ensure a seamless support network.",
-        "We believe that every moment matters. Our carers provide not just physical support, but emotional and spiritual comfort, ensuring dignity and respect are upheld until the very end. We are there to hold a hand, listen, and support the family through the bereavement process."
+        "Our Palliative Care service is delivered with the utmost sensitivity, focusing on managing symptoms and maintaining quality of life.",
+        "We work closely with medical professionals to ensure a seamless support network and comfort for the family."
       ],
       features: [
         "Pain and symptom management support",
@@ -111,8 +115,8 @@ const Services: React.FC = () => {
       category: 'youth',
       imageUrl: SERVICE_IMAGES.mentoring,
       fullDescription: [
-        "Our Youth Mentoring programme connects young people with relatable, positive role models who can guide them through the transition to adulthood. Whether dealing with peer pressure, school difficulties, or lack of confidence, our mentors are there to listen without judgement.",
-        "We focus on building self-esteem and resilience. Through regular one-to-one sessions, we help young people set personal goals, explore their interests, and develop the social skills necessary to thrive in the wider community."
+        "Our Youth Mentoring programme connects young people with relatable, positive role models.",
+        "We focus on building self-esteem and resilience, helping young people set personal goals."
       ],
       features: [
         "Goal setting and life planning",
@@ -130,8 +134,8 @@ const Services: React.FC = () => {
       category: 'youth',
       imageUrl: SERVICE_IMAGES.behavioral,
       fullDescription: [
-        "We support young people with complex emotional and behavioural needs, including those with EBD (Emotional and Behavioural Difficulties). Our approach is grounded in Positive Behaviour Support (PBS), focusing on understanding the triggers behind behaviours rather than just managing the symptoms.",
-        "Our highly trained staff work to create structured, consistent environments where young people feel safe to express themselves. We teach self-regulation techniques and coping mechanisms that empower them to manage their own emotions constructively."
+        "We support young people with complex emotional and behavioural needs.",
+        "Our approach is grounded in Positive Behaviour Support (PBS), focusing on understanding triggers."
       ],
       features: [
         "Positive Behaviour Support (PBS) strategies",
@@ -149,8 +153,8 @@ const Services: React.FC = () => {
       category: 'youth',
       imageUrl: SERVICE_IMAGES.learning,
       fullDescription: [
-        "We believe that a learning disability should not define a young person's potential. Our specialist support workers provide tailored assistance for youth with Autism, ADHD, and other learning differences, focusing on ability rather than disability.",
-        "From support with homework and college applications to learning practical life skills like cooking, budgeting, and using public transport, we encourage independence. We work collaboratively with schools and SENCOs to ensure consistent support across all areas of life."
+        "We believe that a learning disability should not define a young person's potential.",
+        "Our specialist workers provide tailored assistance for youth with Autism, ADHD, and other learning differences."
       ],
       features: [
         "SEN-specific support",
@@ -168,8 +172,8 @@ const Services: React.FC = () => {
       category: 'youth',
       imageUrl: SERVICE_IMAGES.respite,
       fullDescription: [
-        "Caring for a young person with additional needs is rewarding but can be demanding. Our Respite Service offers parents and guardians a chance to recharge, knowing their child is safe, happy, and engaged in meaningful activities.",
-        "We can take the young person out for day trips, cinema visits, or park walks, or simply provide care within the home. It's a break for you, but an adventure for them. We ensure that respite time is fun, stimulating, and contributes to their social development."
+        "Our Respite Service offers parents and guardians a chance to recharge.",
+        "We ensure that respite time is fun, stimulating, and contributes to their social development."
       ],
       features: [
         "Flexible hourly or weekend support",
@@ -193,6 +197,10 @@ const Services: React.FC = () => {
     setTimeout(() => {
       document.getElementById(SectionId.SERVICES)?.scrollIntoView({ behavior: 'smooth' });
     }, 100);
+  };
+
+  const handleEnquiry = (serviceTitle: string) => {
+    onSelectInterest(serviceTitle);
   };
 
   const ServiceCard: React.FC<{ item: ServiceItem }> = ({ item }) => (
@@ -274,9 +282,12 @@ const Services: React.FC = () => {
                 <img src={selectedService.imageUrl} alt={selectedService.title} className="w-full h-full object-cover object-center" />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent">
                   <div className="absolute top-0 left-0 p-8">
-                     <button onClick={clearSelection} className="group flex items-center bg-white/10 backdrop-blur-md text-white px-5 py-2.5 rounded-full hover:bg-white/20 transition border border-white/20">
-                      <ArrowLeft size={18} className="mr-2 group-hover:-translate-x-1 transition-transform" />
-                      <span className="font-medium">Back to Services</span>
+                     <button 
+                        onClick={clearSelection} 
+                        className="group flex items-center bg-brand-600 text-white px-7 py-3.5 rounded-full hover:bg-brand-700 transition-all shadow-2xl font-bold border-2 border-white/20"
+                      >
+                      <ArrowLeft size={22} className="mr-2 group-hover:-translate-x-1 transition-transform" />
+                      <span>Back to All Services</span>
                     </button>
                   </div>
                   <div className="absolute bottom-0 left-0 w-full p-8 md:p-12">
@@ -328,16 +339,13 @@ const Services: React.FC = () => {
                               <span>Call 07895 522 362</span>
                             </div>
                           </a>
-                          <button onClick={() => { clearSelection(); setTimeout(() => document.getElementById(SectionId.CONTACT)?.scrollIntoView({behavior: 'smooth'}), 300); }} className="block w-full text-center py-4 px-6 rounded-xl border-2 border-slate-200 text-slate-700 font-bold hover:bg-slate-50 hover:border-slate-300 transition">
+                          <button 
+                            onClick={() => handleEnquiry(selectedService.title)} 
+                            className="block w-full text-center py-4 px-6 rounded-xl border-2 border-slate-200 text-slate-700 font-bold hover:bg-slate-50 hover:border-slate-300 transition"
+                          >
                             Send an Enquiry
                           </button>
                         </div>
-                      </div>
-                      <div className="mt-8 p-6 bg-slate-50 rounded-xl border border-slate-100 text-center">
-                         <div className="flex justify-center text-yellow-400 mb-2">
-                            {[1,2,3,4,5].map(i => <span key={i}>★</span>)}
-                         </div>
-                         <p className="text-slate-600 italic text-sm">"Compassionate and professional. Flourish Support truly lives up to its name."</p>
                       </div>
                     </div>
                   </div>

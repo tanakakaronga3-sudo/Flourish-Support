@@ -1,14 +1,13 @@
 
 import { GoogleGenAI, Chat, GenerateContentResponse } from "@google/genai";
 
-const API_KEY = process.env.API_KEY || '';
-
 class GeminiService {
   private ai: GoogleGenAI;
   private chatSession: Chat | null = null;
 
   constructor() {
-    this.ai = new GoogleGenAI({ apiKey: API_KEY });
+    // Correctly initializing GoogleGenAI using process.env.API_KEY directly
+    this.ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
   }
 
   public async startChat(): Promise<void> {
@@ -24,10 +23,12 @@ class GeminiService {
           - Mission: Empowering lives through compassionate care for both the elderly and young people.
           
           Your Goal:
-          - Assist visitors in understanding our services.
-          - Ask clarifying questions to determine if they need Elderly Care (dementia support, companionship, personal care) or Youth Support (mentoring, learning disabilities, behavioral support).
-          - Inform them we cover Bedfordshire, Central Bedfordshire, Hertfordshire, Northamptonshire, and Buckinghamshire.
-          - Encourage them to call our team at 07895522362 for a booking.
+          - Assist visitors in understanding our services (Elderly Care & Youth Support).
+          - Handle Recruitment Inquiries:
+            - If they are looking for work: Explain that we offer competitive pay, flexible hours, and full training. Direct them to the "Jobs" section or have them call 07895522362 to register interest.
+            - If they are looking for staff: Explain our rigorous vetting process and person-centered matching. Direct them to the "Request Staff" section in Jobs or have them call.
+          - Inform them we cover the Home Counties (Bedfordshire, Herts, etc.).
+          - Encourage them to call our team at 07895522362 for bookings or applications.
           - Keep responses concise (under 100 words), warm, and inviting.
           - Use British English spelling (e.g., 'centre', 'programme').
           
