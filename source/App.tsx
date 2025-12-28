@@ -1,13 +1,12 @@
-
 import React, { useState } from 'react';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import About from './components/About';
-import Services from './components/Services';
-import Jobs from './components/Jobs';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
-import AIChatbot from './components/AIChatbot';
+import Navbar from './Navbar';
+import Hero from './Hero';
+import About from './About';
+import Services from './Services';
+import Jobs from './Jobs';
+import Contact from './Contact';
+import Footer from './Footer';
+import AIChatbot from './AIChatbot';
 import { SectionId } from './types';
 
 function App() {
@@ -17,7 +16,6 @@ function App() {
     setPreSelectedInterest(interest);
     const element = document.getElementById(SectionId.CONTACT);
     if (element) {
-      // Small timeout to ensure state synchronization before scrolling
       setTimeout(() => {
         element.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 50);
@@ -33,7 +31,6 @@ function App() {
         <Services onSelectInterest={handleInterestSelection} />
         <Jobs onSelectInterest={handleInterestSelection} />
         
-        {/* Call to Action Banner */}
         <section className="bg-warm-500 py-16">
           <div className="container mx-auto px-4 text-center text-white">
             <h2 className="text-3xl font-serif font-bold mb-4">Ready to find the perfect support?</h2>
