@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { SectionId, ServiceItem } from '../types';
 import { HeartHandshake, User, Users, Brain, Activity, Clock, Home, GraduationCap, ArrowLeft, CheckCircle2, Phone, ArrowRight } from 'lucide-react';
@@ -11,17 +10,17 @@ interface ServicesProps {
 /**
  * IMAGE CONFIGURATION
  * -------------------
- * Using direct i.imgur.com links to maximize global accessibility.
+ * Using provided storage.googleapis.com links for service visuals.
  */
 const SERVICE_IMAGES = {
-  homeCare: "https://i.imgur.com/JL7qkWR.jpeg", 
-  liveIn: "https://i.imgur.com/pKt5E4U.jpeg",
-  dementia: "https://i.imgur.com/30FnJSq.jpeg",
-  palliative: "https://i.imgur.com/cZQqauk.jpeg",
-  mentoring: "https://i.imgur.com/vuRhm1i.jpeg",
-  behavioral: "https://i.imgur.com/yGzefIl.jpeg",
-  learning: "https://i.imgur.com/0tvlJG1.jpeg",
-  respite: "https://i.imgur.com/9TYsSYD.jpeg",
+  homeCare: "https://storage.googleapis.com/my-website-assets-12345/Dom%20Care.jpg", 
+  liveIn: "https://storage.googleapis.com/my-website-assets-12345/openart-image_EJVACuJU_1764336767276_raw.jpg",
+  dementia: "https://storage.googleapis.com/my-website-assets-12345/Dementia%20support.jpg",
+  palliative: "https://storage.googleapis.com/my-website-assets-12345/Palliative%20support%201.jpg",
+  mentoring: "https://storage.googleapis.com/my-website-assets-12345/Mentoring%201.jpg",
+  behavioral: "https://storage.googleapis.com/my-website-assets-12345/behavioural%20support%201.jpg",
+  learning: "https://storage.googleapis.com/my-website-assets-12345/learning%20diabilities%201.jpg",
+  respite: "https://storage.googleapis.com/my-website-assets-12345/Respite%20Suppor%201.jpg",
 };
 
 const Services: React.FC<ServicesProps> = ({ onSelectInterest }) => {

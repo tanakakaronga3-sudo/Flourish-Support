@@ -1,15 +1,24 @@
 
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { SectionId } from '../types';
-import { Briefcase, UserPlus, CheckCircle2, ChevronDown, GraduationCap, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Briefcase, UserPlus, CheckCircle2, ChevronDown, GraduationCap, ShieldCheck, X, Upload, Send, CheckCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface JobsProps {
   onSelectInterest: (interest: string) => void;
 }
 
+type FormType = 'work' | 'staff';
+
 const Jobs: React.FC<JobsProps> = ({ onSelectInterest }) => {
   const [selectedType, setSelectedType] = useState<'work' | 'staff' | null>(null);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [modalType, setModalType] = useState<FormType>('work');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+  
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [fileName, setFileName] = useState<string | null>(null);
 
   const workInfo = {
     title: "Working with Flourish Support",
@@ -21,8 +30,7 @@ const Jobs: React.FC<JobsProps> = ({ onSelectInterest }) => {
       "Flexible Shift Patterns - Balance your life and career.",
       "Career Progression - Mentorship to senior roles.",
       "24/7 Management Support - You are never alone on shift."
-    ],
-    interestValue: "Recruitment / Working with Us"
+    ]
   };
 
   const staffInfo = {
@@ -35,13 +43,45 @@ const Jobs: React.FC<JobsProps> = ({ onSelectInterest }) => {
       "Short & Long Term Cover - From 1-hour cover to permanent.",
       "Dedicated Account Manager - Single point of contact.",
       "Person-Centred Focus - Staff trained in dignity and autonomy."
-    ],
-    interestValue: "Requesting Staff / Other"
+    ]
   };
 
   const toggleType = (type: 'work' | 'staff') => {
     setSelectedType(selectedType === type ? null : type);
   };
+
+  const openModal = (type: FormType) => {
+    setModalType(type);
+    setModalOpen(true);
+    setIsSuccess(false);
+    setFileName(null);
+  };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      setFileName(e.target.files[0].name);
+    }
+  };
+
+  const handleFormSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    // Simulate API call to info@flourishsupport.com
+    setTimeout(() => {
+      setIsSubmitting(false);
+      setIsSuccess(true);
+    }, 1500);
+  };
+
+  const roles = [
+    "Support Worker",
+    "Live-in Nurse",
+    "Domiciliary Care (Dom Care)",
+    "Mental Health Nurse",
+    "Healthcare Assistant",
+    "Senior Care Assistant",
+    "Other Specialist Role"
+  ];
 
   return (
     <section id={SectionId.JOBS} className="py-24 bg-slate-50 overflow-hidden">
@@ -58,7 +98,6 @@ const Jobs: React.FC<JobsProps> = ({ onSelectInterest }) => {
           
           {/* Work Option Wrapper */}
           <div className="flex flex-col gap-4">
-            {/* Work Card Selector */}
             <button 
               onClick={() => toggleType('work')}
               className={`w-full group relative overflow-hidden p-8 rounded-[2rem] transition-all duration-500 text-left border-2 flex items-center justify-between ${selectedType === 'work' ? 'bg-brand-600 border-brand-600 text-white shadow-2xl' : 'bg-white border-slate-100 text-slate-800 hover:border-brand-200 shadow-lg'}`}
@@ -77,7 +116,6 @@ const Jobs: React.FC<JobsProps> = ({ onSelectInterest }) => {
               </div>
             </button>
 
-            {/* Work Expanded Content */}
             <AnimatePresence>
               {selectedType === 'work' && (
                 <motion.div 
@@ -94,10 +132,10 @@ const Jobs: React.FC<JobsProps> = ({ onSelectInterest }) => {
                         <p className="text-slate-600 max-w-2xl leading-relaxed">{workInfo.description}</p>
                       </div>
                       <button 
-                        onClick={() => onSelectInterest(workInfo.interestValue)}
+                        onClick={() => openModal('work')}
                         className="flex-shrink-0 px-8 py-4 bg-brand-600 text-white rounded-2xl font-bold shadow-lg shadow-brand-100 hover:bg-brand-700 transition transform hover:-translate-y-1"
                       >
-                        Register Interest
+                        Start Application
                       </button>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -118,7 +156,6 @@ const Jobs: React.FC<JobsProps> = ({ onSelectInterest }) => {
 
           {/* Staff Option Wrapper */}
           <div className="flex flex-col gap-4">
-            {/* Staff Card Selector */}
             <button 
               onClick={() => toggleType('staff')}
               className={`w-full group relative overflow-hidden p-8 rounded-[2rem] transition-all duration-500 text-left border-2 flex items-center justify-between ${selectedType === 'staff' ? 'bg-warm-500 border-warm-500 text-white shadow-2xl' : 'bg-white border-slate-100 text-slate-800 hover:border-warm-200 shadow-lg'}`}
@@ -137,7 +174,6 @@ const Jobs: React.FC<JobsProps> = ({ onSelectInterest }) => {
               </div>
             </button>
 
-            {/* Staff Expanded Content */}
             <AnimatePresence>
               {selectedType === 'staff' && (
                 <motion.div 
@@ -154,10 +190,10 @@ const Jobs: React.FC<JobsProps> = ({ onSelectInterest }) => {
                         <p className="text-slate-600 max-w-2xl leading-relaxed">{staffInfo.description}</p>
                       </div>
                       <button 
-                        onClick={() => onSelectInterest(staffInfo.interestValue)}
+                        onClick={() => openModal('staff')}
                         className="flex-shrink-0 px-8 py-4 bg-warm-500 text-white rounded-2xl font-bold shadow-lg shadow-warm-100 hover:bg-warm-600 transition transform hover:-translate-y-1"
                       >
-                        Request Staff
+                        Request Personnel
                       </button>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -175,7 +211,6 @@ const Jobs: React.FC<JobsProps> = ({ onSelectInterest }) => {
               )}
             </AnimatePresence>
           </div>
-
         </div>
 
         {/* Credentials / Trust Bar */}
@@ -190,6 +225,135 @@ const Jobs: React.FC<JobsProps> = ({ onSelectInterest }) => {
           </div>
         </div>
       </div>
+
+      {/* RECRUITMENT MODAL */}
+      <AnimatePresence>
+        {modalOpen && (
+          <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setModalOpen(false)}
+              className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"
+            />
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              className="relative w-full max-w-2xl bg-white rounded-[2rem] shadow-2xl overflow-hidden"
+            >
+              {/* Modal Header */}
+              <div className={`p-6 md:p-8 flex justify-between items-center ${modalType === 'work' ? 'bg-brand-600' : 'bg-warm-500'} text-white`}>
+                <div>
+                  <h3 className="text-2xl font-serif font-bold">
+                    {modalType === 'work' ? 'Join Our Care Team' : 'Request Specialist Staff'}
+                  </h3>
+                  <p className="text-sm opacity-90">Inquiries sent to info@flourishsupport.com</p>
+                </div>
+                <button onClick={() => setModalOpen(false)} className="p-2 hover:bg-white/20 rounded-full transition">
+                  <X size={24} />
+                </button>
+              </div>
+
+              {/* Modal Body */}
+              <div className="p-8 md:p-10 max-h-[75vh] overflow-y-auto">
+                {!isSuccess ? (
+                  <form onSubmit={handleFormSubmit} className="space-y-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div>
+                        <label className="block text-sm font-semibold text-slate-700 mb-2">Full Name</label>
+                        <input required type="text" className="w-full px-5 py-3.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition" placeholder="John Smith" />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-semibold text-slate-700 mb-2">Email Address</label>
+                        <input required type="email" className="w-full px-5 py-3.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition" placeholder="john@example.com" />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div>
+                        <label className="block text-sm font-semibold text-slate-700 mb-2">Phone Number</label>
+                        <input required type="tel" className="w-full px-5 py-3.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition" placeholder="07xxx xxx xxx" />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-semibold text-slate-700 mb-2">
+                          {modalType === 'work' ? 'Desired Role' : 'Staff Type Required'}
+                        </label>
+                        <select required className="w-full px-5 py-3.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition bg-white">
+                          <option value="">Select a role...</option>
+                          {roles.map(role => (
+                            <option key={role} value={role}>{role}</option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+
+                    {modalType === 'work' && (
+                      <div className="space-y-2">
+                        <label className="block text-sm font-semibold text-slate-700 mb-2">Upload CV</label>
+                        <div 
+                          onClick={() => fileInputRef.current?.click()}
+                          className="border-2 border-dashed border-slate-200 rounded-xl p-6 flex flex-col items-center justify-center cursor-pointer hover:border-brand-400 hover:bg-brand-50/30 transition group"
+                        >
+                          <input 
+                            type="file" 
+                            ref={fileInputRef} 
+                            onChange={handleFileChange}
+                            className="hidden" 
+                            accept=".pdf,.doc,.docx"
+                          />
+                          <Upload className="text-slate-400 group-hover:text-brand-500 mb-2" size={32} />
+                          <p className="text-sm text-slate-600 font-medium">
+                            {fileName ? fileName : 'Click to select or drag and drop your CV'}
+                          </p>
+                          <p className="text-xs text-slate-400 mt-1">PDF, DOC, DOCX (Max 5MB)</p>
+                        </div>
+                      </div>
+                    )}
+
+                    <div>
+                      <label className="block text-sm font-semibold text-slate-700 mb-2">Additional Information</label>
+                      <textarea rows={3} className="w-full px-5 py-3.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition resize-none" placeholder={modalType === 'work' ? 'Tell us about your experience...' : 'Details about your staffing requirements...'}></textarea>
+                    </div>
+
+                    <button 
+                      disabled={isSubmitting}
+                      type="submit" 
+                      className={`w-full py-4 rounded-xl text-white font-bold text-lg shadow-xl transition flex items-center justify-center space-x-3 ${modalType === 'work' ? 'bg-brand-600 hover:bg-brand-700' : 'bg-warm-500 hover:bg-warm-600'} disabled:opacity-50`}
+                    >
+                      {isSubmitting ? (
+                        <div className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                      ) : (
+                        <>
+                          <span>Submit {modalType === 'work' ? 'Application' : 'Request'}</span>
+                          <Send size={20} />
+                        </>
+                      )}
+                    </button>
+                  </form>
+                ) : (
+                  <div className="text-center py-12">
+                    <div className={`w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-6 ${modalType === 'work' ? 'bg-brand-100 text-brand-600' : 'bg-warm-100 text-warm-500'}`}>
+                      <CheckCircle size={48} />
+                    </div>
+                    <h4 className="text-3xl font-serif font-bold text-slate-900 mb-4">Submission Successful!</h4>
+                    <p className="text-slate-600 mb-8 max-w-md mx-auto">
+                      Thank you for contacting Flourish Support. Your information has been sent to <strong>info@flourishsupport.com</strong>. We will review it and get back to you shortly.
+                    </p>
+                    <button 
+                      onClick={() => setModalOpen(false)}
+                      className={`px-8 py-3 rounded-xl text-white font-bold ${modalType === 'work' ? 'bg-brand-600 hover:bg-brand-700' : 'bg-warm-500 hover:bg-warm-600'} transition`}
+                    >
+                      Close Window
+                    </button>
+                  </div>
+                )}
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };
