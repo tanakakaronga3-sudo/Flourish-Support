@@ -1,6 +1,6 @@
 
 import React, { useState, useRef } from 'react';
-import { SectionId } from '../types';
+import { SectionId } from './types';
 import { Briefcase, UserPlus, CheckCircle2, ChevronDown, GraduationCap, ShieldCheck, X, Upload, Send, CheckCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 

@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
-import { SectionId } from '../types';
+import { SectionId } from './types';
 import { Phone, Mail, MapPin, CheckCircle, ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 

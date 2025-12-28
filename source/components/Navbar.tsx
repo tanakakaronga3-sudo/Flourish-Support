@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
-import { SectionId } from '../types';
+import { SectionId } from './types';
 import { Menu, X, Phone } from 'lucide-react';
 
 const Navbar: React.FC = () => {
