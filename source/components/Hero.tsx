@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { SectionId } from './types';
+import { SectionId } from '../types';
 import { motion } from 'framer-motion';
 
 const Hero: React.FC = () => {

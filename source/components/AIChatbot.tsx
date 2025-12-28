@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { MessageCircle, X, Send, Sparkles, Loader2 } from 'lucide-react';
 import { geminiService } from '../services/geminiService';
-import { ChatMessage } from './types';
+import { ChatMessage } from '../types';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const AIChatbot: React.FC = () => {

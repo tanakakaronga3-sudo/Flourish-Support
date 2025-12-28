@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { SectionId } from './types';
+import { SectionId } from '../types';
 import { CheckCircle2, Users } from 'lucide-react';
 import { motion } from 'framer-motion';
 

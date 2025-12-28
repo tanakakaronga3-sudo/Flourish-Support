@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { SectionId, ServiceItem } from './types';
+import { SectionId, ServiceItem } from '../types';
 import { HeartHandshake, User, Users, Brain, Activity, Clock, Home, GraduationCap, ArrowLeft, CheckCircle2, Phone, ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
