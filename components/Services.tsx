@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { SectionId, ServiceItem } from '../types';
 import { HeartHandshake, User, Users, Brain, Activity, Clock, Home, GraduationCap, ArrowLeft, CheckCircle2, Phone, ArrowRight } from 'lucide-react';
@@ -165,7 +166,7 @@ const Services: React.FC<ServicesProps> = ({ onSelectInterest }) => {
     },
     { 
       id: 'respite',
-      title: "Respite for Families", 
+      title: "Respite Support", 
       description: "Giving parents and guardians a much-needed break while ensuring safety.",
       icon: <User size={24} />,
       category: 'youth',

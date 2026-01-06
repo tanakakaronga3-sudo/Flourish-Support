@@ -1,7 +1,7 @@
 
 import React, { useState, useRef } from 'react';
 import { SectionId } from '../types';
-import { Briefcase, UserPlus, CheckCircle2, ChevronDown, GraduationCap, ShieldCheck, X, Upload, Send, CheckCircle } from 'lucide-react';
+import { Briefcase, UserPlus, CheckCircle2, ChevronDown, GraduationCap, ShieldCheck, X, Upload, Send, CheckCircle, Mail } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface JobsProps {
@@ -17,6 +17,14 @@ const Jobs: React.FC<JobsProps> = ({ onSelectInterest }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    role: '',
+    message: ''
+  });
+
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [fileName, setFileName] = useState<string | null>(null);
 
@@ -66,11 +74,18 @@ const Jobs: React.FC<JobsProps> = ({ onSelectInterest }) => {
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    // Simulate API call to info@flourishsupport.com
     setTimeout(() => {
       setIsSubmitting(false);
       setIsSuccess(true);
-    }, 1500);
+    }, 1200);
+  };
+
+  const handleForwardRecruitment = () => {
+    const subject = encodeURIComponent(`${modalType === 'work' ? 'Job Application' : 'Staffing Request'}: ${formData.role} - ${formData.name}`);
+    const body = encodeURIComponent(
+      `Type: ${modalType}\nName: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nRole/Staff Type: ${formData.role}\n\nNotes:\n${formData.message}\n\n${fileName ? `(CV Attachment included in web session: ${fileName})` : ''}`
+    );
+    window.location.href = `mailto:info@flourishsupport.uk?subject=${subject}&body=${body}`;
   };
 
   const roles = [
@@ -249,7 +264,7 @@ const Jobs: React.FC<JobsProps> = ({ onSelectInterest }) => {
                   <h3 className="text-2xl font-serif font-bold">
                     {modalType === 'work' ? 'Join Our Care Team' : 'Request Specialist Staff'}
                   </h3>
-                  <p className="text-sm opacity-90">Inquiries sent to info@flourishsupport.com</p>
+                  <p className="text-sm opacity-90">Send directly to info@flourishsupport.uk</p>
                 </div>
                 <button onClick={() => setModalOpen(false)} className="p-2 hover:bg-white/20 rounded-full transition">
                   <X size={24} />
@@ -263,24 +278,24 @@ const Jobs: React.FC<JobsProps> = ({ onSelectInterest }) => {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div>
                         <label className="block text-sm font-semibold text-slate-700 mb-2">Full Name</label>
-                        <input required type="text" className="w-full px-5 py-3.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition" placeholder="John Smith" />
+                        <input required type="text" value={formData.name} onChange={(e) => setFormData({...formData, name: e.target.value})} className="w-full px-5 py-3.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition" placeholder="John Smith" />
                       </div>
                       <div>
                         <label className="block text-sm font-semibold text-slate-700 mb-2">Email Address</label>
-                        <input required type="email" className="w-full px-5 py-3.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition" placeholder="john@example.com" />
+                        <input required type="email" value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} className="w-full px-5 py-3.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition" placeholder="john@example.com" />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div>
                         <label className="block text-sm font-semibold text-slate-700 mb-2">Phone Number</label>
-                        <input required type="tel" className="w-full px-5 py-3.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition" placeholder="07xxx xxx xxx" />
+                        <input required type="tel" value={formData.phone} onChange={(e) => setFormData({...formData, phone: e.target.value})} className="w-full px-5 py-3.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition" placeholder="07xxx xxx xxx" />
                       </div>
                       <div>
                         <label className="block text-sm font-semibold text-slate-700 mb-2">
                           {modalType === 'work' ? 'Desired Role' : 'Staff Type Required'}
                         </label>
-                        <select required className="w-full px-5 py-3.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition bg-white">
+                        <select required value={formData.role} onChange={(e) => setFormData({...formData, role: e.target.value})} className="w-full px-5 py-3.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition bg-white">
                           <option value="">Select a role...</option>
                           {roles.map(role => (
                             <option key={role} value={role}>{role}</option>
@@ -314,7 +329,7 @@ const Jobs: React.FC<JobsProps> = ({ onSelectInterest }) => {
 
                     <div>
                       <label className="block text-sm font-semibold text-slate-700 mb-2">Additional Information</label>
-                      <textarea rows={3} className="w-full px-5 py-3.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition resize-none" placeholder={modalType === 'work' ? 'Tell us about your experience...' : 'Details about your staffing requirements...'}></textarea>
+                      <textarea rows={3} value={formData.message} onChange={(e) => setFormData({...formData, message: e.target.value})} className="w-full px-5 py-3.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition resize-none" placeholder={modalType === 'work' ? 'Tell us about your experience...' : 'Details about your staffing requirements...'}></textarea>
                     </div>
 
                     <button 
@@ -326,7 +341,7 @@ const Jobs: React.FC<JobsProps> = ({ onSelectInterest }) => {
                         <div className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                       ) : (
                         <>
-                          <span>Submit {modalType === 'work' ? 'Application' : 'Request'}</span>
+                          <span>Review & Finish</span>
                           <Send size={20} />
                         </>
                       )}
@@ -337,16 +352,25 @@ const Jobs: React.FC<JobsProps> = ({ onSelectInterest }) => {
                     <div className={`w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-6 ${modalType === 'work' ? 'bg-brand-100 text-brand-600' : 'bg-warm-100 text-warm-500'}`}>
                       <CheckCircle size={48} />
                     </div>
-                    <h4 className="text-3xl font-serif font-bold text-slate-900 mb-4">Submission Successful!</h4>
+                    <h4 className="text-3xl font-serif font-bold text-slate-900 mb-4">Inquiry Prepared!</h4>
                     <p className="text-slate-600 mb-8 max-w-md mx-auto">
-                      Thank you for contacting Flourish Support. Your information has been sent to <strong>info@flourishsupport.com</strong>. We will review it and get back to you shortly.
+                      Please use the button below to forward your details to <strong>info@flourishsupport.uk</strong>. This ensures we receive your application directly.
                     </p>
-                    <button 
-                      onClick={() => setModalOpen(false)}
-                      className={`px-8 py-3 rounded-xl text-white font-bold ${modalType === 'work' ? 'bg-brand-600 hover:bg-brand-700' : 'bg-warm-500 hover:bg-warm-600'} transition`}
-                    >
-                      Close Window
-                    </button>
+                    <div className="flex flex-col gap-4">
+                      <button 
+                        onClick={handleForwardRecruitment}
+                        className={`w-full py-5 rounded-2xl text-white font-bold text-lg shadow-xl flex items-center justify-center space-x-3 transition ${modalType === 'work' ? 'bg-brand-600 hover:bg-brand-700' : 'bg-warm-500 hover:bg-warm-600'}`}
+                      >
+                        <Mail size={24} />
+                        <span>Forward via Email Client</span>
+                      </button>
+                      <button 
+                        onClick={() => setModalOpen(false)}
+                        className="text-slate-400 font-semibold hover:text-slate-600 transition"
+                      >
+                        Done
+                      </button>
+                    </div>
                   </div>
                 )}
               </div>

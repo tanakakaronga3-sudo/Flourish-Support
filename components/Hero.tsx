@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 
 const Hero: React.FC = () => {
   return (
-    <section id={SectionId.HOME} className="relative w-full h-[90vh] md:h-[85vh] flex items-center overflow-hidden bg-brand-900">
+    <section id={SectionId.HOME} className="relative w-full h-[90vh] md:h-[85vh] flex items-center overflow-hidden bg-brand-900 mt-[60px] md:mt-[76px]">
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
         <img 
@@ -17,7 +17,7 @@ const Hero: React.FC = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-brand-900/95 via-brand-900/80 to-brand-900/40"></div>
       </div>
 
-      <div className="container mx-auto px-4 md:px-6 relative z-30 pt-10">
+      <div className="container mx-auto px-4 md:px-6 relative z-30">
         <div className="max-w-2xl">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -39,7 +39,7 @@ const Hero: React.FC = () => {
         </div>
       </div>
 
-      {/* Decorative Wave at bottom - Height constrained to prevent covering text */}
+      {/* Decorative Wave at bottom */}
       <div className="absolute bottom-0 left-0 right-0 z-20 pointer-events-none">
         <svg 
           xmlns="http://www.w3.org/2000/svg" 

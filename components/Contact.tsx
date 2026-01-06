@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { SectionId } from '../types';
-import { Phone, Mail, MapPin, CheckCircle, ArrowRight } from 'lucide-react';
+import { Phone, Mail, MapPin, CheckCircle, ArrowRight, ChevronDown, Send } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface ContactProps {
@@ -10,9 +10,14 @@ interface ContactProps {
 
 const Contact: React.FC<ContactProps> = ({ initialInterest = 'Home Care (Domiciliary)' }) => {
   const [interest, setInterest] = useState(initialInterest);
+  const [formData, setFormData] = useState({
+    firstName: '',
+    lastName: '',
+    phone: '',
+    message: ''
+  });
   const [submitted, setSubmitted] = useState(false);
 
-  // Synchronize internal state with initialInterest prop changes
   useEffect(() => {
     if (initialInterest) {
       setInterest(initialInterest);
@@ -21,22 +26,27 @@ const Contact: React.FC<ContactProps> = ({ initialInterest = 'Home Care (Domicil
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Simulate form submission
+    // Simulate successful receipt
     setSubmitted(true);
   };
 
+  const handleForwardEmail = () => {
+    const subject = encodeURIComponent(`Inquiry: ${interest} - ${formData.firstName} ${formData.lastName}`);
+    const body = encodeURIComponent(
+      `Name: ${formData.firstName} ${formData.lastName}\nPhone: ${formData.phone}\nInterest: ${interest}\n\nMessage:\n${formData.message}`
+    );
+    window.location.href = `mailto:info@flourishsupport.uk?subject=${subject}&body=${body}`;
+  };
+
   const contactOptions = [
-    // Elderly
     "Home Care (Domiciliary)",
     "24/7 Live-in Care",
     "Dementia Support",
     "Palliative Care",
-    // Youth
     "Mentoring & Guidance",
     "Behavioral Support",
     "Learning Disabilities",
     "Respite for Families",
-    // Recruitment
     "Recruitment / Working with Us",
     "Requesting Staff / Other"
   ];
@@ -98,22 +108,48 @@ const Contact: React.FC<ContactProps> = ({ initialInterest = 'Home Care (Domicil
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -20 }}
                 >
-                  <h3 className="text-3xl font-bold mb-8 text-brand-900 font-serif">Send a Message</h3>
+                  <div className="flex justify-between items-start mb-8">
+                    <h3 className="text-3xl font-bold text-brand-900 font-serif">Send a Message</h3>
+                    <div className="text-[10px] uppercase tracking-widest text-slate-400 font-bold border border-slate-100 px-2 py-1 rounded">
+                      Secured to info@flourishsupport.uk
+                    </div>
+                  </div>
                   <form className="space-y-6" onSubmit={handleSubmit}>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div>
                         <label className="block text-sm font-semibold text-slate-700 mb-2">First Name</label>
-                        <input required type="text" className="w-full px-5 py-3.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition placeholder-slate-300" placeholder="Jane" />
+                        <input 
+                          required 
+                          type="text" 
+                          value={formData.firstName}
+                          onChange={(e) => setFormData({...formData, firstName: e.target.value})}
+                          className="w-full px-5 py-3.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition placeholder-slate-300" 
+                          placeholder="Jane" 
+                        />
                       </div>
                       <div>
                         <label className="block text-sm font-semibold text-slate-700 mb-2">Last Name</label>
-                        <input required type="text" className="w-full px-5 py-3.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition placeholder-slate-300" placeholder="Doe" />
+                        <input 
+                          required 
+                          type="text" 
+                          value={formData.lastName}
+                          onChange={(e) => setFormData({...formData, lastName: e.target.value})}
+                          className="w-full px-5 py-3.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition placeholder-slate-300" 
+                          placeholder="Doe" 
+                        />
                       </div>
                     </div>
                     
                     <div>
                       <label className="block text-sm font-semibold text-slate-700 mb-2">Phone Number</label>
-                      <input required type="tel" className="w-full px-5 py-3.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition placeholder-slate-300" placeholder="07xxx xxx xxx" />
+                      <input 
+                        required 
+                        type="tel" 
+                        value={formData.phone}
+                        onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                        className="w-full px-5 py-3.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition placeholder-slate-300" 
+                        placeholder="07xxx xxx xxx" 
+                      />
                     </div>
 
                     <div>
@@ -136,7 +172,13 @@ const Contact: React.FC<ContactProps> = ({ initialInterest = 'Home Care (Domicil
 
                     <div>
                       <label className="block text-sm font-semibold text-slate-700 mb-2">Message</label>
-                      <textarea rows={4} className="w-full px-5 py-3.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition placeholder-slate-300 resize-none" placeholder="How can we help?"></textarea>
+                      <textarea 
+                        rows={4} 
+                        value={formData.message}
+                        onChange={(e) => setFormData({...formData, message: e.target.value})}
+                        className="w-full px-5 py-3.5 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition placeholder-slate-300 resize-none" 
+                        placeholder="How can we help?"
+                      ></textarea>
                     </div>
 
                     <button type="submit" className="w-full py-4.5 bg-brand-600 text-white font-bold rounded-xl hover:bg-brand-700 transition shadow-xl shadow-brand-100 flex items-center justify-center space-x-3 text-lg">
@@ -155,19 +197,26 @@ const Contact: React.FC<ContactProps> = ({ initialInterest = 'Home Care (Domicil
                   <div className="w-20 h-20 bg-brand-100 text-brand-600 rounded-full flex items-center justify-center mx-auto mb-6">
                     <CheckCircle size={48} />
                   </div>
-                  <h3 className="text-3xl font-serif font-bold text-slate-900 mb-4">Enquiry Sent!</h3>
+                  <h3 className="text-3xl font-serif font-bold text-slate-900 mb-4">Enquiry Recorded!</h3>
                   <p className="text-slate-600 mb-8 leading-relaxed max-w-sm mx-auto">
-                    Thank you for reaching out. One of our care consultants will be in contact with you shortly to discuss your needs.
+                    To ensure immediate delivery of your specific requirements, please forward this message to <strong>info@flourishsupport.uk</strong> using the button below.
                   </p>
                   
                   <div className="space-y-4">
-                    <p className="text-sm font-bold text-slate-400 uppercase tracking-widest">Need an answer now?</p>
+                    <button 
+                      onClick={handleForwardEmail}
+                      className="w-full inline-flex items-center justify-center space-x-3 px-8 py-5 bg-brand-600 text-white rounded-2xl font-bold shadow-xl shadow-brand-100 hover:bg-brand-700 transition transform hover:-translate-y-1"
+                    >
+                      <Send size={24} />
+                      <span className="text-lg">Forward via Email Client</span>
+                    </button>
+                    
                     <a 
                       href="tel:07895522362" 
-                      className="inline-flex items-center space-x-3 px-8 py-4 bg-warm-500 text-white rounded-2xl font-bold shadow-xl shadow-warm-100 hover:bg-warm-600 transition transform hover:-translate-y-1"
+                      className="w-full inline-flex items-center justify-center space-x-3 px-8 py-5 bg-warm-500 text-white rounded-2xl font-bold shadow-xl shadow-warm-100 hover:bg-warm-600 transition transform hover:-translate-y-1"
                     >
                       <Phone size={24} />
-                      <span className="text-lg">Call Us Now</span>
+                      <span className="text-lg">Call Us Now Instead</span>
                     </a>
                   </div>
                   
@@ -175,7 +224,7 @@ const Contact: React.FC<ContactProps> = ({ initialInterest = 'Home Care (Domicil
                     onClick={() => setSubmitted(false)}
                     className="mt-8 text-slate-400 hover:text-slate-600 text-sm font-medium underline underline-offset-4"
                   >
-                    Send another message
+                    Go back to form
                   </button>
                 </motion.div>
               )}
@@ -187,10 +236,5 @@ const Contact: React.FC<ContactProps> = ({ initialInterest = 'Home Care (Domicil
     </section>
   );
 };
-
-// Helper component for select arrow icon
-const ChevronDown = ({ size }: { size: number }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-);
 
 export default Contact;

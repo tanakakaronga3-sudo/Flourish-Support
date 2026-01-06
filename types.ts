@@ -18,11 +18,17 @@ export interface ChatMessage {
   timestamp: Date;
 }
 
+export interface CareVision {
+  plan: string;
+  imageUrl: string;
+}
+
 export enum SectionId {
   HOME = 'home',
   ABOUT = 'about',
   SERVICES = 'services',
   JOBS = 'jobs',
   TESTIMONIALS = 'testimonials',
-  CONTACT = 'contact'
+  CONTACT = 'contact',
+  PLANNER = 'planner'
 }
