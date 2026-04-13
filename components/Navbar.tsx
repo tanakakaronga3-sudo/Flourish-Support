@@ -61,11 +61,11 @@ const Navbar: React.FC = () => {
             </button>
           ))}
           <a
-            href="tel:07895522362"
+            href="tel:01604269621"
             className="flex items-center gap-2 px-5 py-2.5 rounded-full font-bold transition bg-brand-600 text-white hover:bg-brand-700 shadow-sm"
           >
             <Phone size={16} />
-            <span>07895 522 362</span>
+            <span>01604 269 621</span>
           </a>
         </div>
 
@@ -97,11 +97,11 @@ const Navbar: React.FC = () => {
               </button>
             ))}
              <a
-              href="tel:07895522362"
+              href="tel:01604269621"
               className="flex items-center justify-center gap-2 py-4 bg-brand-600 text-white rounded-xl font-bold shadow-lg"
             >
               <Phone size={20} />
-              <span>Call 07895 522 362</span>
+              <span>Call 01604 269 621</span>
             </a>
           </motion.div>
         )}

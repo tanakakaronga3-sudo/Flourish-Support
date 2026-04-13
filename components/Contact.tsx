@@ -70,7 +70,7 @@ const Contact: React.FC<ContactProps> = ({ initialInterest = 'Home Care (Domicil
                 <div>
                   <h4 className="text-xl font-semibold mb-1">Call Us</h4>
                   <p className="text-brand-200 mb-1">Available for inquiries</p>
-                  <a href="tel:07895522362" className="text-2xl font-bold text-white hover:text-warm-400 transition">07895 522 362</a>
+                  <a href="tel:01604269621" className="text-2xl font-bold text-white hover:text-warm-400 transition">01604 269 621</a>
                 </div>
               </div>
 
@@ -79,9 +79,11 @@ const Contact: React.FC<ContactProps> = ({ initialInterest = 'Home Care (Domicil
                   <MapPin className="text-warm-400" size={28} />
                 </div>
                 <div>
-                  <h4 className="text-xl font-semibold mb-1">Areas We Cover</h4>
+                  <h4 className="text-xl font-semibold mb-1">Visit Us</h4>
                   <p className="text-brand-200 leading-relaxed">
-                    Bedfordshire, Central Bedfordshire, Hertfordshire, Northamptonshire & Buckinghamshire.
+                    Brook House, Edmonds Close<br/>
+                    Denington Ind Estate, Wellingborough<br/>
+                    NN8 2QY
                   </p>
                 </div>
               </div>
@@ -212,7 +214,7 @@ const Contact: React.FC<ContactProps> = ({ initialInterest = 'Home Care (Domicil
                     </button>
                     
                     <a 
-                      href="tel:07895522362" 
+                      href="tel:01604269621" 
                       className="w-full inline-flex items-center justify-center space-x-3 px-8 py-5 bg-warm-500 text-white rounded-2xl font-bold shadow-xl shadow-warm-100 hover:bg-warm-600 transition transform hover:-translate-y-1"
                     >
                       <Phone size={24} />

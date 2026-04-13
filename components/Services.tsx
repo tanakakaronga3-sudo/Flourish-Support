@@ -333,10 +333,10 @@ const Services: React.FC<ServicesProps> = ({ onSelectInterest }) => {
                           Our team is ready to discuss your specific requirements and create a tailored plan.
                         </p>
                         <div className="space-y-4">
-                          <a href="tel:07895522362" className={`block w-full text-center py-4 px-6 rounded-xl text-white font-bold shadow-lg transition transform hover:-translate-y-1 ${selectedService.category === 'elderly' ? 'bg-brand-600 hover:bg-brand-700' : 'bg-warm-500 hover:bg-warm-600'}`}>
+                          <a href="tel:01604269621" className={`block w-full text-center py-4 px-6 rounded-xl text-white font-bold shadow-lg transition transform hover:-translate-y-1 ${selectedService.category === 'elderly' ? 'bg-brand-600 hover:bg-brand-700' : 'bg-warm-500 hover:bg-warm-600'}`}>
                             <div className="flex items-center justify-center space-x-2">
                               <Phone size={20} />
-                              <span>Call 07895 522 362</span>
+                              <span>Call 01604 269 621</span>
                             </div>
                           </a>
                           <button 

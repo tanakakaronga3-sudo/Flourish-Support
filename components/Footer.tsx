@@ -19,7 +19,7 @@ const Footer: React.FC = () => {
           <div className="flex flex-col md:items-end text-sm">
             <div className="flex space-x-6 mb-4">
               <a href="mailto:info@flourishsupport.uk" className="hover:text-white transition">info@flourishsupport.uk</a>
-              <a href="tel:07895522362" className="hover:text-white transition">07895 522 362</a>
+              <a href="tel:01604269621" className="hover:text-white transition">01604 269 621</a>
             </div>
             <p className="mb-2">&copy; {new Date().getFullYear()} Flourish Support Limited. All rights reserved.</p>
             <div className="flex space-x-4 opacity-60">

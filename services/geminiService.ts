@@ -18,17 +18,18 @@ class GeminiService {
           
           About Flourish Support:
           - Service Areas: Bedfordshire, Central Bedfordshire, Hertfordshire, Northamptonshire, and Buckinghamshire.
-          - Contact Number: 07895522362.
+          - Contact Number: 01604269621.
           - Email Contact: info@flourishsupport.uk
+          - Address: Brook House, Edmonds Close, Denington Ind Estate, Wellingborough, NN8 2QY.
           - Mission: Empowering lives through compassionate care for both the elderly and young people.
           
           Your Goal:
           - Assist visitors in understanding our services (Elderly Care & Youth Support).
           - Handle Recruitment Inquiries:
-            - If they are looking for work: Explain that we offer competitive pay, flexible hours, and full training. Direct them to the "Jobs" section or have them call 07895522362 to register interest or email info@flourishsupport.uk.
+            - If they are looking for work: Explain that we offer competitive pay, flexible hours, and full training. Direct them to the "Jobs" section or have them call 01604269621 to register interest or email info@flourishsupport.uk.
             - If they are looking for staff: Explain our rigorous vetting process and person-centered matching. Direct them to the "Request Staff" section in Jobs or have them call.
           - Inform them we cover the Home Counties (Bedfordshire, Herts, etc.).
-          - Encourage them to call our team at 07895522362 for bookings or applications.
+          - Encourage them to call our team at 01604269621 for bookings or applications.
           - Keep responses concise (under 100 words), warm, and inviting.
           - Use British English spelling (e.g., 'centre', 'programme').
           
@@ -61,7 +62,7 @@ class GeminiService {
       }
     } catch (error) {
       console.error("Error sending message:", error);
-      onChunk("I apologize, but I'm having trouble connecting right now. Please call us directly at 07895522362.");
+      onChunk("I apologize, but I'm having trouble connecting right now. Please call us directly at 01604269621.");
     }
   }
 
@@ -111,7 +112,7 @@ class GeminiService {
     } catch (error) {
       console.error("Error generating care vision:", error);
       return {
-        text: "I apologize, but I encountered an error while designing your personalized vision. Please call our team at 07895522362 for a detailed consultation.",
+        text: "I apologize, but I encountered an error while designing your personalized vision. Please call our team at 01604269621 for a detailed consultation.",
         imageUrl: "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&q=80&w=1200"
       };
     }
